@@ -1,52 +1,62 @@
 {% extends "base.html" %}
 
-{% block titulo %}{{ 'Editar' if cliente else 'Novo' }} Cliente - {{ super() }}{% endblock %}
+{% block titulo %}{{ 'Editar' if cliente else 'Novo' }} cliente - {{ super() }}{% endblock %}
 
 {% block conteudo %}
-<div class="container">
-    <h1>{{ 'Editar' if cliente else 'Cadastrar Novo' }} Cliente {{cliente_id}}</h1>
-    
-    <form id="formCliente" class="form-cliente">
-        <div class="form-group">
-            <label for="nome">Nome *</label>
-            <input type="text" id="nome" name="nome" class="form-control" value="{{ cliente.nome if cliente else '' }}" required>
+<div class="page-heading">
+    <div>
+        <p class="page-heading__eyebrow">Cadastro de clientes</p>
+        <h1>{% if cliente %}Editar cliente {{ cliente.id_ }}{% else %}Cadastrar novo cliente{% endif %}</h1>
+        <p class="page-heading__description">Mantenha as informações de contato corretas e atualizadas.</p>
+    </div>
+</div>
+
+<section class="content-panel client-form-panel" aria-label="Dados do cliente">
+    <form id="formCliente" class="form-panel form-cliente">
+        <div class="form-field">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" class="form-control"
+                   value="{{ cliente.nome if cliente else '' }}" autocomplete="name" required>
         </div>
-        
-        <div class="form-group">
-            <label for="email">Email *</label>
-            <input type="email" id="email" name="email" class="form-control" value="{{ cliente.email if cliente else '' }}" required>
+
+        <div class="form-field">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" class="form-control"
+                   value="{{ cliente.email if cliente else '' }}" autocomplete="email" required>
         </div>
-        
-        <div class="form-group">
-            <label for="telefone">Telefone *</label>
-            <input type="tel" id="telefone" name="telefone" class="form-control" placeholder="(00) 00000-0000" value="{{ cliente.telefone if cliente else '' }}" required>
+
+        <div class="form-field">
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" name="telefone" class="form-control"
+                   placeholder="(00) 00000-0000"
+                   value="{{ cliente.telefone if cliente else '' }}"
+                   autocomplete="tel" required>
         </div>
-        
+
         <div class="form-actions">
-            <button type="submit" class="btn btn-primary">{{ 'Atualizar' if cliente else 'Cadastrar' }} Cliente</button>
+            <button type="submit" class="btn btn-primary">{{ 'Atualizar' if cliente else 'Cadastrar' }} cliente</button>
             <a href="/clientes" class="btn btn-secondary">Cancelar</a>
         </div>
     </form>
-</div>
+</section>
 
 <script>
-// Define se é edição ou criação
 const isEdit = {{ 'true' if cliente else 'false' }};
 const clienteId = {{ cliente.id_ if cliente else 'null' }};
 
 document.getElementById('formCliente').addEventListener('submit', async (e) => {
     e.preventDefault();
-    
+
     const formData = {
         nome: document.getElementById('nome').value,
         email: document.getElementById('email').value,
         telefone: document.getElementById('telefone').value
     };
-    
+
     try {
         const url = isEdit ? `/api/clientes/${clienteId}` : '/api/clientes/';
         const method = isEdit ? 'PUT' : 'POST';
-        
+
         const response = await fetch(url, {
             method: method,
             headers: {
@@ -54,7 +64,7 @@ document.getElementById('formCliente').addEventListener('submit', async (e) => {
             },
             body: JSON.stringify(formData)
         });
-        
+
         if (response.ok) {
             mostrarToast(`Cliente ${isEdit ? 'atualizado' : 'cadastrado'} com sucesso!`, 'success');
             setTimeout(() => {

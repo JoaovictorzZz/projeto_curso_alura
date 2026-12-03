@@ -1,35 +1,46 @@
 {% extends "base.html" %}
 
+{% block titulo %}Entrar - {{ super() }}{% endblock %}
+
 {% block conteudo %}
-<div class="container">
-    <h1>Login</h1>
-    
-    <form id="formLogin" class="form-login" action="/login" method="post">
-        <div class="form-group">
-            <label for="email">Email *</label>
-            <input type="email" id="email" name="email" class="form-control" value="{{ email }}" required>
-        </div>
-        
-        <div class="form-group">
-            <label for="senha">Senha *</label>
-            <input type="password" id="senha" name="senha" class="form-control" placeholder="*******" required>
-        </div>
+<section class="auth-layout" aria-label="Acesso à conta">
+    <aside class="auth-aside">
+        <p class="auth-aside__brand">Techlog Solutions</p>
+        <h1>Clientes no centro da sua operação.</h1>
+        <p>Encontre as informações que precisa para acompanhar cada relacionamento com mais clareza.</p>
+        <a href="/" class="auth-aside__link">Voltar ao início</a>
+    </aside>
 
-        {% if error %}
-            <div>
-              <p style="color: red;">{{ error }}</p>
-            </div>
-        {% endif %}
-        
-        <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Logar</button>
-            <a href="/clientes" class="btn btn-secondary">Cancelar</a>
-        </div>
+    <div class="auth-form-panel">
+        <div class="auth-form-panel__content">
+            <p class="auth-form-panel__eyebrow">Bem-vindo de volta</p>
+            <h2 id="auth-title">Entrar na sua conta</h2>
+            <p class="auth-form-panel__intro">Informe seus dados para continuar.</p>
 
-    </form>
-    
-    <div class="cadastro-link">
-        <p>Ainda não tem uma conta? <a href="/registro">Criar conta</a></p>
+            <form id="formLogin" class="form-panel" action="/login" method="post">
+                <div class="form-field">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" class="form-control"
+                           value="{{ email }}" autocomplete="email" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha" class="form-control"
+                           placeholder="Digite sua senha" autocomplete="current-password" required>
+                </div>
+
+                {% if error %}
+                    <div class="form-alert" role="alert">{{ error }}</div>
+                {% endif %}
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Entrar</button>
+                </div>
+            </form>
+
+            <p class="auth-switch">Ainda não tem uma conta? <a href="/registro">Criar conta</a></p>
+        </div>
     </div>
-</div>
+</section>
 {% endblock %}

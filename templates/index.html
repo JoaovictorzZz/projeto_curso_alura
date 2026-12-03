@@ -3,47 +3,40 @@
 {% block titulo %}Início - {{ super() }}{% endblock %}
 
 {% block conteudo %}
-<div class="row">
-    <div class="col-md-12">
-        <div class="jumbotron bg-primary text-white p-5 rounded">
-            <h1 class="display-4">🚀 Techlog Solutions CRM! 🚀</h1>
-            <p class="lead">
-                
-            </p>
-            <hr class="my-4 bg-white">
-            <p>Explore as funcionalidades do sistema através do menu acima.</p>
-            <p class="mb-0">
-                <strong>Versão: </strong> {{ versao }}
-            </p>
-        </div>
+<section class="home-hero" aria-labelledby="home-title">
+    <div class="home-hero__copy">
+        <p class="home-hero__eyebrow">Techlog Solutions</p>
+        <h1 id="home-title">Relacionamentos bem cuidados começam com organização.</h1>
+        <p>Tenha as informações dos seus clientes em um só lugar e mantenha sua operação em movimento.</p>
+        <a href="/clientes" class="btn btn-primary">Acessar clientes</a>
     </div>
-</div>
+    <div class="home-hero__version">
+        <span class="home-hero__version-label">CRM</span>
+        <span class="home-hero__version-value">{{ versao }}</span>
+        <span class="home-hero__version-caption">Sua operação, mais organizada.</span>
+    </div>
+</section>
 
-<div class="row mt-5">
-    <div class="col-md-4">
-        <div class="card shadow-sm">
-            <div class="card-body text-center">
-                <h2>👥</h2>
-                <h5 class="card-title">Gerenciar Clientes</h5>
-                <p class="card-text">
-                    Cadastre, visualize e gerencie clientes do sistema.
-                </p>
-                <a href="/clientes" class="btn btn-primary">Acessar</a>
-            </div>
-        </div>
+<section class="home-shortcuts" aria-labelledby="shortcuts-title">
+    <div class="home-shortcuts__heading">
+        <h2 id="shortcuts-title">Acesso rápido</h2>
+        <p>Escolha por onde quer continuar.</p>
     </div>
-    
-    <div class="col-md-4">
-        <div class="card shadow-sm">
-            <div class="card-body text-center">
-                <h2>📚</h2>
-                <h5 class="card-title">Documentação</h5>
-                <p class="card-text">
-                    Acesse a documentação interativa da API.
-                </p>
-                <a href="/docs" class="btn btn-primary" target="_blank">Acessar</a>
-            </div>
-        </div>
+    <div class="home-shortcuts__links">
+        <a href="/clientes" class="shortcut-link">
+            <span class="shortcut-link__icon" aria-hidden="true"></span>
+            <span class="shortcut-link__copy">
+                <strong>Gerenciar clientes</strong>
+                <span>Consulte e mantenha os cadastros atualizados.</span>
+            </span>
+        </a>
+        <a href="/docs" class="shortcut-link" target="_blank" rel="noopener noreferrer">
+            <span class="shortcut-link__icon" aria-hidden="true"></span>
+            <span class="shortcut-link__copy">
+                <strong>Documentação da API</strong>
+                <span>Explore os recursos disponíveis para integração.</span>
+            </span>
+        </a>
     </div>
-</div>
+</section>
 {% endblock %}
