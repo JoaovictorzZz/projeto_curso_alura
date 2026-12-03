@@ -1,44 +1,61 @@
 {% extends "base.html" %}
-{% block conteudo %}
-<div class="container">
-    <h1>Criar Conta</h1>
-    
-    <form id="formRegistro" class="form-registro" action="/registro" method="post">
-        <div class="form-group">
-            <label for="nome">Nome completo *</label>
-            <input type="text" id="nome" name="nome" class="form-control" value="{{ nome }}" required>
-        </div>
-        
-        <div class="form-group">
-            <label for="email">Email *</label>
-            <input type="email" id="email" name="email" class="form-control" value="{{ email }}" required>
-        </div>
-        
-        <div class="form-group">
-            <label for="senha">Senha *</label>
-            <input type="password" id="senha" name="senha" class="form-control" placeholder="Mínimo 6 caracteres" required minlength="6">
-        </div>
-        
-        <div class="form-group">
-            <label for="confirma_senha">Confirmar senha *</label>
-            <input type="password" id="confirma_senha" name="confirma_senha" class="form-control" placeholder="Digite a senha novamente" required>
-        </div>
-        
-        {% if error %}
-            <div class="alert alert-error">
-                <p>{{ error }}</p>
-            </div>
-        {% endif %}
-        
-        <div class="form-actions">
-            <button type="submit" class="btn btn-primary">Criar Conta</button>
-            <a href="/login" class="btn btn-secondary">Cancelar</a>
-        </div>
-    </form>
-    
-    <div class="login-link">
-        <p>Já tem uma conta? <a href="/login">Fazer login</a></p>
-    </div>
-</div>
 
+{% block titulo %}Criar conta - {{ super() }}{% endblock %}
+
+{% block conteudo %}
+<section class="auth-layout" aria-label="Criar uma conta">
+    <aside class="auth-aside">
+        <p class="auth-aside__brand">Techlog Solutions</p>
+        <h1>Uma operação mais organizada começa aqui.</h1>
+        <p>Crie sua conta para manter os dados dos seus clientes sempre por perto.</p>
+        <a href="/" class="auth-aside__link">Voltar ao início</a>
+    </aside>
+
+    <div class="auth-form-panel">
+        <div class="auth-form-panel__content">
+            <p class="auth-form-panel__eyebrow">Vamos começar</p>
+            <h2 id="auth-title">Criar sua conta</h2>
+            <p class="auth-form-panel__intro">Preencha seus dados para acessar o CRM.</p>
+
+            <form id="formRegistro" class="form-panel" action="/registro" method="post">
+                <div class="form-field">
+                    <label for="nome">Nome completo</label>
+                    <input type="text" id="nome" name="nome" class="form-control"
+                           value="{{ nome }}" autocomplete="name" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" class="form-control"
+                           value="{{ email }}" autocomplete="email" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha" class="form-control"
+                           placeholder="Mínimo 6 caracteres" autocomplete="new-password"
+                           required minlength="6">
+                </div>
+
+                <div class="form-field">
+                    <label for="confirma_senha">Confirmar senha</label>
+                    <input type="password" id="confirma_senha" name="confirma_senha"
+                           class="form-control" placeholder="Digite a senha novamente"
+                           autocomplete="new-password" required>
+                </div>
+
+                {% if erro %}
+                    <div class="form-alert" role="alert">{{ erro }}</div>
+                {% endif %}
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Criar conta</button>
+                    <a href="/login" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+
+            <p class="auth-switch">Já tem uma conta? <a href="/login">Entrar</a></p>
+        </div>
+    </div>
+</section>
 {% endblock %}

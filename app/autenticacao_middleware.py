@@ -6,6 +6,8 @@ class AutenticacaoToken(BaseHTTPMiddleware):
     #metodo executado pra cada requisicao
     async def dispatch(self, request, call_next):
         response_path = request.url.path
+        if response_path.startswith("/static/"):
+            return await call_next(request)
         #
         if response_path.startswith("/login") or response_path.startswith("/registro"):
             return await call_next(request)
